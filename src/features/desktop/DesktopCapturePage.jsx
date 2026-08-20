@@ -5,7 +5,7 @@ import Button from '../../components/Button.jsx'
 import InlineNotice from '../../components/InlineNotice.jsx'
 import PageState from '../../components/PageState.jsx'
 import { captureApi } from '../../lib/api.js'
-import { openSessionSocket } from '../../lib/session-socket.js'
+import { openSessionPoller } from '../../lib/session-poller.js'
 import DesktopGallery from './DesktopGallery.jsx'
 import SessionQrCard from './SessionQrCard.jsx'
 
@@ -27,7 +27,7 @@ export default function DesktopCapturePage({ user, onLogout }) {
 
   useEffect(() => {
     if (!captureSessionId || !desktopToken) return undefined
-    return openSessionSocket({
+    return openSessionPoller({
       sessionId: captureSessionId,
       token: desktopToken,
       onUpdate: (session) => setCapture((current) => current && ({ ...current, session })),

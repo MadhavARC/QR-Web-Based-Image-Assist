@@ -14,7 +14,7 @@ const publicUser = (profile) => ({
   profileUrl: profile.profileUrl || `https://github.com/${profile.username}`,
 })
 
-export const installAuth = (app, authConfig) => {
+export const installAuth = (app, authConfig, sessionStore) => {
   const enabled = Boolean(
     authConfig.clientId && authConfig.clientSecret && authConfig.callbackUrl,
   )
@@ -30,6 +30,7 @@ export const installAuth = (app, authConfig) => {
     resave: false,
     saveUninitialized: false,
     rolling: true,
+    ...(sessionStore ? { store: sessionStore } : {}),
     cookie: {
       httpOnly: true,
       sameSite: 'lax',
@@ -105,7 +106,7 @@ export const installAuth = (app, authConfig) => {
           next(sessionError)
           return
         }
-        response.clearCookie(SESSION_COOKIE)
+        response.clearCookie(SESSION_COOKIE, { httpOnly: true, sameSite: 'lax', secure: 'auto' })
         response.status(204).end()
       })
     })

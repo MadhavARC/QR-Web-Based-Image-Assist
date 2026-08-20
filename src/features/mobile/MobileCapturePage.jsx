@@ -6,7 +6,7 @@ import Button from '../../components/Button.jsx'
 import InlineNotice from '../../components/InlineNotice.jsx'
 import PageState from '../../components/PageState.jsx'
 import { captureApi } from '../../lib/api.js'
-import { openSessionSocket } from '../../lib/session-socket.js'
+import { openSessionPoller } from '../../lib/session-poller.js'
 import CompletedState from './CompletedState.jsx'
 import ImageSourceActions from './ImageSourceActions.jsx'
 import MobileImageList from './MobileImageList.jsx'
@@ -21,7 +21,7 @@ export default function MobileCapturePage() {
   const [finishing, setFinishing] = useState(false)
   const [removingId, setRemovingId] = useState('')
   const [error, setError] = useState('')
-  const socketReady = Boolean(session)
+  const pollingReady = Boolean(session)
 
   useEffect(() => {
     let active = true
@@ -33,14 +33,14 @@ export default function MobileCapturePage() {
   }, [sessionId, token])
 
   useEffect(() => {
-    if (!socketReady) return undefined
-    return openSessionSocket({
+    if (!pollingReady) return undefined
+    return openSessionPoller({
       sessionId,
       token,
       onUpdate: setSession,
       onError: setError,
     })
-  }, [sessionId, token, socketReady])
+  }, [sessionId, token, pollingReady])
 
   const uploadFiles = async (files) => {
     setUploading(true)
